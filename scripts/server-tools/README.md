@@ -149,3 +149,8 @@ categoria cancellata, toglie la scheda fissata e porta alla 1.5.3 i download del
 
 `pubblica_articolo.php` (si cambia `SLUG`), con `esegui.py`: mette la bozza in «Pubblicato» con l'ora di Roma e
 svuota la cache. Usato il 16/12/2026 per l'articolo 134, dopo `prepara_bozza.py`.
+
+## Come stanno gli iscritti
+
+`stato_iscritti.php`, con `esegui.py`: sola lettura, solo numeri e date (iscritti per stato, chi ha il consenso
+registrato, ultimi invii, errori di consegna, coda della posta). Nessun indirizzo nella risposta.
