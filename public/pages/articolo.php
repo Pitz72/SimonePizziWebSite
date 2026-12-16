@@ -122,6 +122,12 @@ require __DIR__ . '/../partials/head.php';
           <?php if ($voci): ?><dt>Sezioni</dt><dd><?= count($voci) ?></dd><?php endif; ?>
         </dl>
       </div>
+      <?php /* Lo scopre assets/js/ascolta.js, e solo se il browser sa leggere: senza, resta nascosto. */ ?>
+      <div class="ascolta" id="ascolta" hidden>
+        <button type="button" class="btn btn-pieno" data-ascolta="avvia">Ascolta l’articolo</button>
+        <button type="button" class="btn btn-muto" data-ascolta="ferma" hidden>Ferma</button>
+        <span class="ascolta-stato eti spento" aria-hidden="true"></span>
+      </div>
     </header>
   </div>
 

@@ -144,3 +144,8 @@ Usato il 16/12/2026 su 31 articoli, dopo un controllo di tutti gli indirizzi pre
 
 `riunisci_tsp.php` (stesso giorno) rinomina la categoria di The Safe Place, ci porta l'articolo rimasto in una
 categoria cancellata, toglie la scheda fissata e porta alla 1.5.3 i download del Relitto negli articoli 20 e 43.
+
+## Pubblicare adesso una bozza
+
+`pubblica_articolo.php` (si cambia `SLUG`), con `esegui.py`: mette la bozza in «Pubblicato» con l'ora di Roma e
+svuota la cache. Usato il 16/12/2026 per l'articolo 134, dopo `prepara_bozza.py`.
