@@ -1,6 +1,6 @@
 # Registro delle attività di trattamento — simonepizzi.runtimeradio.it
 
-**Art. 30 Reg. UE 2016/679.** Ultimo aggiornamento: **16 ottobre 2026**, con la revisione
+**Art. 30 Reg. UE 2016/679.** Ultimo aggiornamento: **16 dicembre 2026** (garanzie per gli Stati Uniti); il 16 ottobre, con la revisione
 generale del sito (`AUDIT-2026-10-16.md`).
 
 > **Questo repository è pubblico.** Il registro qui contiene solo quello che il sito fa dei
@@ -112,15 +112,14 @@ codice cambia il modo in cui tratta un dato, si aggiorna questa pagina e poi l'i
 
 | Fornitore | Che cosa fa | Dove | Garanzie per il trasferimento |
 |---|---|---|---|
-| **DreamHost** (New Dream Network, LLC) | Hosting del sito e del database, log, copie di sicurezza | Stati Uniti (sede in California; i log hanno l'ora del Pacifico) | **Da verificare.** La politica di DreamHost si definisce «data processor» per i dati dei clienti e parla di «appropriate safeguards», senza nominare né le clausole contrattuali tipo né il Data Privacy Framework (letta il 16 ottobre 2026) |
-| **Google** (Gmail) | Invio della posta del sito via SMTP | Stati Uniti | Da verificare sul pannello dell'account Google (termini di trattamento dei dati) |
+| **DreamHost** (New Dream Network, LLC) | Hosting del sito e del database, log, copie di sicurezza | Stati Uniti (sede in California; i log hanno l'ora del Pacifico) | Clausole contrattuali tipo, titolare→responsabile (modulo 2), nel [Customer Data Processing Addendum](https://www.dreamhost.com/legal/customer-data-processing-addendum/) (agg. 29/05/2026), incorporato per rinvio nei Termini di servizio (agg. 27/08/2026): non c'è niente da firmare. Il Data Privacy Framework non è nominato (letto il 16/12/2026) |
+| **Google** (Gmail) | Invio della posta del sito via SMTP | Stati Uniti | Google LLC aderisce al Data Privacy Framework UE-USA e usa le clausole tipo dove serve ([policies.google.com/privacy/frameworks](https://policies.google.com/privacy/frameworks), in vigore dal 23/08/2025, letto il 16/12/2026). Per un account Gmail personale non risulta un accordo di trattamento (art. 28): vedi «Da fare» |
 | **Proton** | Casella del titolare dove arrivano gli avvisi | Svizzera (decisione di adeguatezza) | — |
 
 ## Da fare, a cura del titolare
 
-1. **Il trasferimento verso DreamHost.** Verificare quale strumento copre i dati che DreamHost
-   tratta per conto del titolare (un DPA da accettare dal pannello o da chiedere al supporto, le
-   clausole contrattuali tipo, o la certificazione al Data Privacy Framework sul sito
-   ufficiale del DPF) e scriverlo qui e, in una riga, nell'informativa.
-2. **Lo stesso per Google** (Gmail come SMTP del sito).
-3. Ricontrollare questa pagina a ogni versione che tocca dati personali.
+1. **Gmail e articolo 28.** L'informativa di Google, per gli utenti europei, indica Google Ireland Limited
+   come titolare, e per un account personale non risulta un accordo di trattamento: Google qui non è un
+   «responsabile» in senso stretto. Decidere se restare così o passare a un invio di posta che offra
+   l'accordo.
+2. Ricontrollare questa pagina a ogni versione che tocca dati personali.

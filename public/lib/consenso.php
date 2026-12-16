@@ -12,4 +12,4 @@
 declare(strict_types=1);
 
 const NEWSLETTER_CONSENSO_TESTO = "Ho letto l’informativa privacy e acconsento a ricevere via email la newsletter di Simone Pizzi. Dichiaro di avere almeno 14 anni. Posso revocare il consenso in qualsiasi momento dal link presente in ogni messaggio.";
-const NEWSLETTER_CONSENSO_VERSIONE = '2026-10';
+const NEWSLETTER_CONSENSO_VERSIONE = '2026-12';

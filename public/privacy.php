@@ -187,7 +187,7 @@ $year     = date('Y');
 <div class="hero">
     <div class="badge">⚖️ Documento Legale</div>
     <h1>Privacy Policy</h1>
-    <p>Informativa ai sensi del Regolamento UE 2016/679 (GDPR) &mdash; Ultimo aggiornamento: 16 ottobre 2026 (versione 2026-10)</p>
+    <p>Informativa ai sensi del Regolamento UE 2016/679 (GDPR) &mdash; Ultimo aggiornamento: 16 dicembre 2026 (versione 2026-12)</p>
 </div>
 
 <main class="content">
@@ -297,7 +297,7 @@ $year     = date('Y');
             <li><strong>Google</strong> (Gmail), attraverso cui partono le email del sito: le conferme della newsletter, le risposte ai messaggi, gli avvisi al Titolare;</li>
             <li><strong>Proton</strong>, la casella di posta del Titolare, dove arrivano gli avvisi dei messaggi ricevuti dal modulo.</li>
         </ul>
-        <p>I dati che arrivano negli Stati Uniti vi arrivano con le garanzie che questi fornitori offrono per i trasferimenti fuori dall’Unione europea (artt. 44-49 del GDPR).</p>
+        <p>I dati che arrivano negli Stati Uniti vi arrivano con le garanzie che il GDPR prevede per i trasferimenti fuori dall’Unione europea (artt. 44-49). Per <strong>DreamHost</strong> sono le clausole contrattuali tipo approvate dalla Commissione europea, contenute nel suo <a href="https://www.dreamhost.com/legal/customer-data-processing-addendum/" target="_blank" rel="noopener noreferrer">accordo sul trattamento dei dati</a>, che fa parte dei termini di servizio. Per <strong>Google</strong> sono l’adesione di Google LLC al <a href="https://policies.google.com/privacy/frameworks?hl=it" target="_blank" rel="noopener noreferrer">Data Privacy Framework UE-USA</a> e, dove serve, le stesse clausole contrattuali tipo.</p>
         <p>I messaggi ricevuti tramite il form contatti vengono salvati nel database del sito, e al Titolare ne arriva un avviso per email. La risposta parte per email dal sito; chi la riceve può continuare la conversazione da una pagina del sito, raggiunta con un link personale che vale 60 giorni dall'ultima risposta del Titolare. Il sito non pubblica nessun indirizzo email. Le conversazioni si cancellano da sole, con tutte le risposte, sei mesi dopo l'ultimo messaggio scambiato. A parte i fornitori di posta qui sopra, i messaggi non passano da nessun altro.</p>
         <p><strong>Le copie di sicurezza.</strong> Ogni settimana il database (compresi iscritti e messaggi) e le immagini del sito si copiano in una cartella dell’hosting che il web non raggiunge; restano le ultime quattordici copie, e il Titolare ne tiene una sul proprio computer. Un dato cancellato dal sito sparisce dalle copie man mano che vengono sostituite dalle nuove.</p>
     </div>
@@ -328,7 +328,7 @@ $year     = date('Y');
     <div class="section">
         <h2><span class="icon">📅</span> Modifiche alla Privacy Policy</h2>
         <p>Il Titolare si riserva il diritto di apportare modifiche alla presente informativa, dandone comunicazione agli utenti su questa pagina. Si raccomanda di consultarla periodicamente.</p>
-        <p><em>Data di ultima revisione: 16 ottobre 2026 (versione 2026-10). Il 16 ottobre sono stati aggiunti le impronte, le reazioni, la protezione dei moduli, i log del server, i fornitori e il luogo dei server, le copie di sicurezza e i video di YouTube; la parte sulla newsletter e il testo del consenso non sono cambiati.</em></p>
+        <p><em>Data di ultima revisione: 16 dicembre 2026 (versione 2026-12). Il 16 dicembre sono state precisate le garanzie per i dati che arrivano negli Stati Uniti. Il 16 ottobre erano stati aggiunti le impronte, le reazioni, la protezione dei moduli, i log del server, i fornitori e il luogo dei server, le copie di sicurezza e i video di YouTube; la parte sulla newsletter e il testo del consenso non sono cambiati.</em></p>
     </div>
 
 </main>

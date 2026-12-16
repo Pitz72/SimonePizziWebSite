@@ -141,3 +141,6 @@ mette in testa una riga datata. Lo script dichiara per ogni articolo lo slug att
 volte deve comparire: se un conto non torna, non scrive niente.
 
 Usato il 16/12/2026 su 31 articoli, dopo un controllo di tutti gli indirizzi presi da `/api/articles.php`.
+
+`riunisci_tsp.php` (stesso giorno) rinomina la categoria di The Safe Place, ci porta l'articolo rimasto in una
+categoria cancellata, toglie la scheda fissata e porta alla 1.5.3 i download del Relitto negli articoli 20 e 43.
