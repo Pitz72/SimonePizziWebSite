@@ -285,7 +285,7 @@ $year     = date('Y');
             <li>Ogni email inviata contiene un link di disiscrizione immediata</li>
         </ul>
         <p style="margin-top:12px;"><strong>La prova del consenso.</strong> Quando il consenso viene dato, il sito registra la data e l'ora, il testo esatto che l'utente ha letto, la versione di questa informativa in vigore e il modo in cui è stato dato (modulo del sito, conferma dell'iscrizione o riconferma). Se il testo del consenso o questa informativa cambiano, la versione cambia: così si sa sempre quale testo ha accettato ciascun iscritto. La versione in vigore è la <strong>2026-10</strong>.</p>
-        <p>Chi si era iscritto prima di ottobre 2026 non ha una prova di questo tipo: a queste persone non viene inviata la newsletter, ma una sola email in cui si chiede di confermare il consenso con un clic. Chi non risponde non riceve più niente. Se qualcuno scrive uno di questi indirizzi nel modulo del sito, parte la stessa richiesta: il consenso si registra solo con il clic nella casella di chi lo deve dare.</p>
+        <p>Chi si era iscritto prima di ottobre 2026 non aveva una prova di questo tipo: a queste persone è stato chiesto per email di confermare il consenso, e gli indirizzi di chi non ha risposto sono stati cancellati dalla lista il 16 dicembre 2026. La newsletter arriva solo a chi ha un consenso registrato, e per chiederlo non si mandano solleciti.</p>
         <p>Per disiscriversi è sufficiente cliccare il link in fondo a qualsiasi email ricevuta (la disiscrizione si completa con un pulsante), oppure scrivere dal <a href="<?= $baseUrl ?>/contatti">modulo dei contatti</a>.</p>
     </div>
 
@@ -328,7 +328,7 @@ $year     = date('Y');
     <div class="section">
         <h2><span class="icon">📅</span> Modifiche alla Privacy Policy</h2>
         <p>Il Titolare si riserva il diritto di apportare modifiche alla presente informativa, dandone comunicazione agli utenti su questa pagina. Si raccomanda di consultarla periodicamente.</p>
-        <p><em>Data di ultima revisione: 16 dicembre 2026 (versione 2026-12). Il 16 dicembre sono state precisate le garanzie per i dati che arrivano negli Stati Uniti. Il 16 ottobre erano stati aggiunti le impronte, le reazioni, la protezione dei moduli, i log del server, i fornitori e il luogo dei server, le copie di sicurezza e i video di YouTube; la parte sulla newsletter e il testo del consenso non sono cambiati.</em></p>
+        <p><em>Data di ultima revisione: 16 dicembre 2026 (versione 2026-12). Il 16 dicembre sono state precisate le garanzie per i dati che arrivano negli Stati Uniti e aggiornata la parte sugli iscritti di prima di ottobre 2026. Il 16 ottobre erano stati aggiunti le impronte, le reazioni, la protezione dei moduli, i log del server, i fornitori e il luogo dei server, le copie di sicurezza e i video di YouTube; allora la parte sulla newsletter e il testo del consenso non cambiarono.</em></p>
     </div>
 
 </main>

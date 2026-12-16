@@ -44,7 +44,7 @@ foreach ($tutte('SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status O
 }
 $c = newsletter_conteggi();
 echo "  ricevono i numeri (confermati con consenso registrato): {$c['pronti']}\n";
-echo "  confermati senza consenso registrato (solo richiesta di riconferma): {$c['senza_consenso']}\n";
+echo "  confermati senza consenso registrato (non ricevono niente): {$c['senza_consenso']}\n";
 echo "  di questi, con la richiesta di riconferma già spedita: " . $uno(
     "SELECT COUNT(DISTINCT s.id) FROM subscribers s
        JOIN newsletter_destinatari d ON d.subscriber_id = s.id AND d.esito = 'inviata'

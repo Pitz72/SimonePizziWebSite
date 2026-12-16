@@ -40,10 +40,10 @@ codice cambia il modo in cui tratta un dato, si aggiorna questa pagina e poi l'i
 |---|---|
 | **Finalità** | Mandare gli aggiornamenti del sito |
 | **Dati** | Email, nome facoltativo, prova del consenso (data e ora, testo, versione dell'informativa, fonte), date di conferma e di uscita |
-| **Base giuridica** | Consenso, art. 6.1.a, con doppia conferma. Gli iscritti di prima di ottobre 2026 senza prova del consenso non ricevono numeri, solo la richiesta di riconferma |
+| **Base giuridica** | Consenso, art. 6.1.a, con doppia conferma. Gli iscritti di prima di ottobre 2026 senza prova del consenso non ricevevano numeri: richieste di riconferma l'8, l'11 e il 16 ottobre 2026, e chi non ha risposto (6) è stato cancellato il 16 dicembre 2026, con l'indirizzo tolto anche dal registro degli invii. Niente solleciti di conferma |
 | **Conservazione** | Fino all'uscita; chi esce resta solo con lo stato «uscito», per non ricevere più niente. Le iscrizioni non confermate si cancellano dopo 30 giorni |
 | **Destinatari** | DreamHost, Google/Gmail |
-| **Misure** | Conferma e uscita solo con un pulsante (mai con un GET); il consenso di un iscritto storico si registra solo dal clic nella sua casella, non dal modulo del sito (corretto il 16 ottobre 2026); freno di tre iscrizioni per rete ogni quarto d'ora. Dal 22 ottobre 2026 il pannello esporta l'elenco in CSV, con la prova del consenso: il file finisce sul computer del titolare e va trattato come le copie di sicurezza, cioè non si condivide e si cancella quando non serve più |
+| **Misure** | Conferma e uscita solo con un pulsante (mai con un GET); il consenso di un iscritto storico si registra solo dal clic nella sua casella, non dal modulo del sito (corretto il 16 ottobre 2026); dal 16 dicembre 2026 il pannello non ha più pulsanti per rimandare richieste di conferma, e le iscrizioni non confermate si cancellano da sole dopo 30 giorni; freno di tre iscrizioni per rete ogni quarto d'ora. Dal 22 ottobre 2026 il pannello esporta l'elenco in CSV, con la prova del consenso: il file finisce sul computer del titolare e va trattato come le copie di sicurezza, cioè non si condivide e si cancella quando non serve più |
 
 ## 3. Letture degli articoli
 

@@ -56,19 +56,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         torna($torna . '?vista=iscritti', 'Iscrizione revocata: quell’indirizzo non riceve più niente.');
     }
 
-    if ($azione === 'reinvia') {
-        $id = (int)($_POST['id'] ?? 0);
-        $q = db()->prepare("SELECT email, name FROM subscribers WHERE id = ? AND status = 'pending'");
-        $q->execute([$id]);
-        $s = $q->fetch();
-        if (!$s) { torna($torna . '?vista=iscritti', 'Quell’indirizzo non è in attesa di conferma.', true); }
-        $token = bin2hex(random_bytes(32));
-        db()->prepare("UPDATE subscribers SET confirm_token = ?, confirm_sent_at = ? WHERE id = ?")
-            ->execute([$token, date('Y-m-d H:i:s'), $id]);
-        $ok = newsletter_mail_conferma((string)$s['email'], (string)($s['name'] ?? ''), $token);
-        torna($torna . '?vista=iscritti', $ok ? 'Conferma rimandata.' : 'Non sono riuscito a rimandarla: la coda la riproverà.', !$ok);
-    }
-
     if ($azione === 'aggiungi') {
         $fonte = trim((string)($_POST['fonte'] ?? ''));
         if (($_POST['dichiaro'] ?? '') !== '1') {
@@ -91,17 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              . "Già presenti: {$esito['gia_presenti']}. Non validi: {$esito['non_validi']}."
              . ($documentato ? '' : ' Hanno ricevuto la conferma: entrano solo se la premono.');
         torna($torna . '?vista=iscritti', $msg);
-    }
-
-    if ($azione === 'riconferma') {
-        if (($_POST['conferma'] ?? '') !== '1') { torna($torna . '?vista=iscritti', 'Spunta la conferma prima di inviare.', true); }
-        $n = (int)db()->query("SELECT COUNT(*) FROM subscribers WHERE " . nl_filtro_destinatari('riconferma'))->fetchColumn();
-        if ($n === 0) { torna($torna . '?vista=iscritti', 'Non c’è nessun iscritto senza consenso registrato.', true); }
-        $oggetto = 'Confermi il consenso alla newsletter di Simone Pizzi?';
-        $html = newsletter_html_campagna($oggetto, '', [], 'riconferma');
-        $id = newsletter_crea_invio('riconferma', $oggetto, '', [], $html);
-        $esito = newsletter_lotto($id);
-        torna($torna . '?vista=campagne', 'Richiesta di riconferma avviata: ' . $esito['inviate'] . ' inviate nel primo lotto.');
     }
 
     if ($azione === 'stato') {
@@ -227,19 +203,10 @@ if ($avviso && $vista !== 'componi'): ?>
 </div>
 
 <?php if ($nonConsenso > 0): ?>
-<section class="scheda" style="max-width:820px;margin-bottom:28px;border-left:3px solid var(--verde);padding-left:18px">
-  <p class="aiuto" style="margin-bottom:12px">
-    <b><?= $nonConsenso ?></b> iscritti confermati non hanno un consenso registrato: non ricevono nessun numero finché non lo confermano.
-    Si chiede a loro la riconferma con un clic. Chi non risponde resta fuori.
-  </p>
-  <form method="post" action="/admin/newsletter.php">
-    <?= campo_gettone() ?>
-    <label class="spunta" style="margin-bottom:12px"><input type="checkbox" name="conferma" value="1" required>
-      <span>Mando la richiesta di riconferma a questi <?= $nonConsenso ?> indirizzi, a lotti di un’ora.</span></label>
-    <button class="btn btn-pieno" type="submit" name="azione" value="riconferma"
-            data-conferma-click="Mando la richiesta di riconferma a <?= $nonConsenso ?> indirizzi?">Chiedi la riconferma</button>
-  </form>
-</section>
+<p class="aiuto" style="max-width:820px;margin-bottom:28px">
+  <b><?= $nonConsenso ?></b> iscritti confermati non hanno un consenso registrato: non ricevono nessun numero.
+  Solleciti non se ne mandano (scelta del 16 dicembre 2026).
+</p>
 <?php endif; ?>
 
 <div class="btn-fila" style="margin-bottom:16px;align-items:center">
@@ -272,13 +239,6 @@ if ($avviso && $vista !== 'componi'): ?>
           </td>
           <td class="num"><?= e(data_breve($i['created_at'])) ?></td>
           <td class="comandi">
-            <?php if ($i['status'] === 'pending'): ?>
-              <form method="post" action="/admin/newsletter.php" style="display:inline">
-                <?= campo_gettone() ?>
-                <input type="hidden" name="id" value="<?= (int)$i['id'] ?>">
-                <button class="mini" type="submit" name="azione" value="reinvia">Rimanda conferma</button>
-              </form>
-            <?php endif; ?>
             <?php if ($i['status'] !== 'unsubscribed'): ?>
               <form method="post" action="/admin/newsletter.php" style="display:inline">
                 <?= campo_gettone() ?>

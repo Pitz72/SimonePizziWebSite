@@ -154,3 +154,6 @@ svuota la cache. Usato il 16/12/2026 per l'articolo 134, dopo `prepara_bozza.py`
 
 `stato_iscritti.php`, con `esegui.py`: sola lettura, solo numeri e date (iscritti per stato, chi ha il consenso
 registrato, ultimi invii, errori di consegna, coda della posta). Nessun indirizzo nella risposta.
+
+`cancella_senza_consenso.php` (16/12/2026) cancella gli iscritti confermati senza consenso, solo se sono quanti se ne
+aspettano, e toglie il loro indirizzo dal registro degli invii.
