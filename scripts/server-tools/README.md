@@ -132,3 +132,12 @@ rifare.
 Controllare che nessuno script residuo sia raggiungibile in produzione:
 `https://simonepizzi.runtimeradio.it/api/debug_check.php` (e simili) devono dare 404.
 Ultima verifica completa: 2026-06-11, tutto pulito.
+
+## Link e pulsanti rotti negli articoli
+
+`correggi_link_dicembre.php`, con `esegui.py` (prima in anteprima, poi con `--applica`). La regola: il testo di un
+articolo uscito non si riscrive; si aggiustano link, immagini e pulsanti, e dove la cosa citata non esiste più si
+mette in testa una riga datata. Lo script dichiara per ogni articolo lo slug atteso, l'indirizzo vecchio e quante
+volte deve comparire: se un conto non torna, non scrive niente.
+
+Usato il 16/12/2026 su 31 articoli, dopo un controllo di tutti gli indirizzi presi da `/api/articles.php`.
