@@ -110,6 +110,8 @@ versione_conserva($id, $comEra, 'script', $pdo);  // dopo, nella stessa transazi
 Se non è cambiato niente non conserva niente. `riscrivi_articolo.template.php` lo fa già. Nel pannello quella versione si
 chiama «prima della correzione automatica di…».
 
+`prova_versioni.php`, con `esegui.py`, prova tutto il giro sul MySQL vero dentro una transazione che si annulla sempre.
+
 ## File sul server che il repo non ha
 
 `residui.py elenco` confronta il docroot con `public/` per MD5 e stampa i file
