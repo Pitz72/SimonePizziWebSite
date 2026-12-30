@@ -4,6 +4,7 @@
 Carica un promo animato in /promo/ sul server e controlla come viene servito.
 
     python scripts/server-tools/carica_promo.py "<file del promo>.html" l-albero-dei-racconti
+    python scripts/server-tools/carica_promo.py "<copertina>.webp" l-albero-dei-racconti
 
 Un promo è una pagina HTML chiusa in un file solo (script in linea, suoni,
 caratteri e immagini in data:). Sta solo sul server, come relitto/: carica.py
@@ -15,10 +16,11 @@ Nell'articolo basta un paragrafo con il link e nient'altro:
     <p><a href="/promo/l-albero-dei-racconti.html">Il promo di L’Albero dei Racconti</a></p>
 
 e lib/video.php (promo_al_clic) lo trasforma in un riquadro che carica il
-promo solo al clic.
+promo solo al clic. La copertina del riquadro è un'immagine 16:9 con lo stesso
+nome del promo, facoltativa: di solito un suo fotogramma, 1280×720.
 
-Dopo il caricamento controlla: risposta 200, stessa dimensione, CSP con
-«sandbox allow-scripts» e senza «allow-same-origin», X-Robots-Tag noindex.
+Dopo il caricamento controlla: risposta 200, stessa dimensione e, per il promo,
+CSP con «sandbox allow-scripts» e senza «allow-same-origin», X-Robots-Tag noindex.
 """
 
 import io
@@ -42,15 +44,22 @@ def main():
     locale, nome = os.path.abspath(sys.argv[1]), sys.argv[2]
     if not os.path.isfile(locale):
         sys.exit(f"non trovo {locale}")
-    testa = io.open(locale, encoding="utf-8", errors="replace").read(400).lower()
-    if "<!doctype html" not in testa:
+    estensione = os.path.splitext(locale)[1].lower()
+    with open(locale, "rb") as f:
+        testa = f.read(400)
+    if estensione == ".webp":
+        if testa[:4] != b"RIFF" or testa[8:12] != b"WEBP":
+            sys.exit("non è un'immagine WebP")
+    elif b"<!doctype html" not in testa.lower():
         sys.exit("non sembra una pagina HTML")
+    else:
+        estensione = ".html"
     dimensione = os.path.getsize(locale)
 
     import paramiko
     cfg = json.load(io.open(os.path.join(RADICE, ".secrets", "deploy.json"), encoding="utf-8"))
     cartella = posixpath.join(cfg["remote_docroot"].rstrip("/"), "promo")
-    dest = posixpath.join(cartella, nome + ".html")
+    dest = posixpath.join(cartella, nome + estensione)
     trasporto = paramiko.Transport((cfg["host"], cfg["port"]))
     trasporto.connect(username=cfg["username"], password=cfg["password"])
     sftp = paramiko.SFTPClient.from_transport(trasporto)
@@ -65,14 +74,20 @@ def main():
     finally:
         sftp.close()
         trasporto.close()
-    print(f"caricato promo/{nome}.html, {dimensione:,} byte".replace(",", "."))
+    print(f"caricato promo/{nome}{estensione}, {dimensione:,} byte".replace(",", "."))
     if sul_server != dimensione:
         sys.exit(f"ERRORE: sul server sono {sul_server} byte")
 
-    url = f"{SITO}/promo/{nome}.html"
+    url = f"{SITO}/promo/{nome}{estensione}"
     richiesta = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "carica_promo"})
     with urllib.request.urlopen(richiesta, timeout=30) as r:
         stato, csp, robot = r.status, r.headers.get("Content-Security-Policy", ""), r.headers.get("X-Robots-Tag", "")
+        tipo = r.headers.get("Content-Type", "")
+    if estensione == ".webp":
+        if stato != 200 or not tipo.startswith("image/"):
+            sys.exit(f"ERRORE: {url} risponde {stato}, {tipo}")
+        print(f"servita {url}: 200, {tipo}")
+        return
     problemi = []
     if stato != 200:
         problemi.append(f"stato {stato}")

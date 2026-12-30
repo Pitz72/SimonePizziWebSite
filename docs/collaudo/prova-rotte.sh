@@ -75,7 +75,7 @@ echo
 echo "Sottocategorie, articoli, tag"
 controlla 200 "/il-relitto-silente"
 controlla 200 "/favella-1"
-controlla 200 "/web/fdca-il-capolavoro-non-ha-una-riga-di-react"
+controlla 200 "/festival-della-canzone-artificiale/fdca-il-capolavoro-non-ha-una-riga-di-react"
 controlla 200 "/il-mistero-della-santa-maria/quattro-verbi-che-non-facevano-niente"
 controlla 200 "/tag/php"
 controlla 200 "/tag/open-source"
@@ -148,9 +148,18 @@ contiene "$VIDEO" 'class="video-attesa"'           "un video di YouTube arriva c
 curl -s "$BASE$VIDEO" > "$TMP_CONTIENE"
 if grep -q '<iframe' "$TMP_CONTIENE"; then fallite=$((fallite + 1)); printf '  NO  la pagina carica un iframe prima del clic\n'
 else passate=$((passate + 1)); printf '  ok  nessun iframe prima del clic\n'; fi
+contiene "$VIDEO" 'class="video-copertina" src="/uploads/video/' "la copertina del video viene da questo sito (la prima volta serve la rete)"
+curl -s "$BASE$VIDEO" > "$TMP_CONTIENE"
+if grep -q 'ytimg' "$TMP_CONTIENE"; then fallite=$((fallite + 1)); printf '  NO  la pagina chiede un immagine a Google\n'
+else passate=$((passate + 1)); printf '  ok  nessuna immagine chiesta a Google\n'; fi
 contiene "$VIDEO" '/assets/js/video.js?v='           "lo script che lo avvia è nella pagina"
 contiene "/privacy" 'Stati Uniti'                    "l'informativa dice dove stanno i server"
 contiene "/privacy" 'Avvia il video'                 "l'informativa spiega i video al clic"
+contiene "/privacy" 'id="video"'                     "la riga sotto i video porta alla parte che li riguarda"
+VERSIONE="$(grep -o "CONSENSO_VERSIONE = '[^']*'" "$(dirname "$0")/../../public/lib/consenso.php" | cut -d"'" -f2)"
+curl -s "$BASE/privacy" > "$TMP_CONTIENE"
+if [ "$(grep -o "$VERSIONE" "$TMP_CONTIENE" | wc -l)" -ge 3 ]; then passate=$((passate + 1)); printf '  ok  l informativa dice dappertutto la versione %s\n' "$VERSIONE"
+else fallite=$((fallite + 1)); printf '  NO  l informativa non dice dappertutto la versione %s\n' "$VERSIONE"; fi
 curl -s -H "Host: sito-falso.example" "$BASE/privacy" > "$TMP_CONTIENE"
 if grep -q "sito-falso" "$TMP_CONTIENE"; then fallite=$((fallite + 1)); printf '  NO  l informativa prende il dominio dall header Host\n'
 else passate=$((passate + 1)); printf '  ok  l informativa non prende il dominio dall header Host\n'; fi

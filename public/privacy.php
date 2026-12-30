@@ -8,6 +8,9 @@
 // /privacy.php lo carica da sé. L'indirizzo del sito viene da SITO_URL e non
 // dall'header Host, che chiunque può falsificare (revisione del 16 ottobre).
 if (!defined('SITO_URL')) require __DIR__ . '/lib/avvio.php';
+// Il numero di versione sta in un posto solo: è quello che si registra con ogni consenso.
+// Scritto a mano, il 16 dicembre 2026 in un punto della pagina era rimasto quello di ottobre.
+require_once __DIR__ . '/lib/consenso.php';
 $baseUrl  = SITO_URL;
 $year     = date('Y');
 ?>
@@ -187,7 +190,7 @@ $year     = date('Y');
 <div class="hero">
     <div class="badge">⚖️ Documento Legale</div>
     <h1>Privacy Policy</h1>
-    <p>Informativa ai sensi del Regolamento UE 2016/679 (GDPR) &mdash; Ultimo aggiornamento: 16 dicembre 2026 (versione 2026-12)</p>
+    <p>Informativa ai sensi del Regolamento UE 2016/679 (GDPR) &mdash; Ultimo aggiornamento: 30 dicembre 2026 (versione <?= e(NEWSLETTER_CONSENSO_VERSIONE) ?>)</p>
 </div>
 
 <main class="content">
@@ -284,7 +287,7 @@ $year     = date('Y');
             <li>Il link porta a una pagina con un pulsante: l'iscrizione si attiva solo premendolo, non aprendo il link</li>
             <li>Ogni email inviata contiene un link di disiscrizione immediata</li>
         </ul>
-        <p style="margin-top:12px;"><strong>La prova del consenso.</strong> Quando il consenso viene dato, il sito registra la data e l'ora, il testo esatto che l'utente ha letto, la versione di questa informativa in vigore e il modo in cui è stato dato (modulo del sito, conferma dell'iscrizione o riconferma). Se il testo del consenso o questa informativa cambiano, la versione cambia: così si sa sempre quale testo ha accettato ciascun iscritto. La versione in vigore è la <strong>2026-10</strong>.</p>
+        <p style="margin-top:12px;"><strong>La prova del consenso.</strong> Quando il consenso viene dato, il sito registra la data e l'ora, il testo esatto che l'utente ha letto, la versione di questa informativa in vigore e il modo in cui è stato dato (modulo del sito, conferma dell'iscrizione o riconferma). Se il testo del consenso o questa informativa cambiano, la versione cambia: così si sa sempre quale testo ha accettato ciascun iscritto. La versione in vigore è la <strong><?= e(NEWSLETTER_CONSENSO_VERSIONE) ?></strong>.</p>
         <p>Chi si era iscritto prima di ottobre 2026 non aveva una prova di questo tipo: a queste persone è stato chiesto per email di confermare il consenso, e gli indirizzi di chi non ha risposto sono stati cancellati dalla lista il 16 dicembre 2026. La newsletter arriva solo a chi ha un consenso registrato, e per chiederlo non si mandano solleciti.</p>
         <p>Per disiscriversi è sufficiente cliccare il link in fondo a qualsiasi email ricevuta (la disiscrizione si completa con un pulsante), oppure scrivere dal <a href="<?= $baseUrl ?>/contatti">modulo dei contatti</a>.</p>
     </div>
@@ -302,10 +305,18 @@ $year     = date('Y');
         <p><strong>Le copie di sicurezza.</strong> Ogni settimana il database (compresi iscritti e messaggi) e le immagini del sito si copiano in una cartella dell’hosting che il web non raggiunge; restano le ultime quattordici copie, e il Titolare ne tiene una sul proprio computer. Un dato cancellato dal sito sparisce dalle copie man mano che vengono sostituite dalle nuove.</p>
     </div>
 
-    <div class="section">
+    <div class="section" id="video">
         <h2><span class="icon">▶️</span> I video di YouTube</h2>
-        <p>Alcuni articoli contengono un video ospitato su YouTube. Al posto del video la pagina mostra un riquadro con il pulsante <strong>«Avvia il video»</strong>: finché non lo premi, il tuo browser non si collega a YouTube e Google non riceve niente.</p>
-        <p>Se premi il pulsante, il video si carica da <code>youtube-nocookie.com</code>: da quel momento Google (YouTube) riceve il tuo indirizzo IP e i dati tecnici del browser, e durante la riproduzione può salvare cookie e dati nel browser, secondo la <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">sua informativa</a>. È una scelta tua, e vale solo per quel video: il riquadro accanto ha anche il link per guardarlo direttamente su YouTube.</p>
+        <p>Alcuni articoli contengono un video ospitato su YouTube. <strong>Finché non lo avvii</strong> vedi soltanto la sua copertina e il suo titolo, che stanno su questo sito: a YouTube li ha chiesti il nostro server, senza dirgli niente di chi legge. Il tuo browser non si collega a YouTube, e Google non riceve nulla.</p>
+        <p>Se premi <strong>«Avvia il video»</strong>, o clicchi la copertina, il video si carica da <code>youtube-nocookie.com</code>. Da quel momento:</p>
+        <ul>
+            <li><strong>Chi riceve i dati</strong> — Google Ireland Limited, che fornisce YouTube nello Spazio economico europeo e in Svizzera e li tratta come titolare autonomo, secondo la <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">sua informativa</a></li>
+            <li><strong>Quali dati</strong> — il tuo indirizzo IP, i dati tecnici del browser e del dispositivo, l’indirizzo di questo sito (non quello della pagina che leggi) e il video che guardi. Durante la riproduzione YouTube può salvare cookie e altri dati nel tuo browser</li>
+            <li><strong>Con quale base giuridica</strong> — il tuo consenso, che dai avviando il video (art. 6 par. 1 lett. a del GDPR e art. 122 D.Lgs. 196/2003)</li>
+            <li><strong>Per quanto</strong> — vale per quel video e per quella visita: il sito non registra che l’hai guardato, e ricaricando la pagina torna la copertina. I cookie che YouTube ha salvato si cancellano dalle impostazioni del browser</li>
+            <li><strong>Dove vanno</strong> — Google può trattarli anche negli Stati Uniti, con le garanzie descritte qui sopra</li>
+        </ul>
+        <p style="margin-top:12px;">Se preferisci di no, l’articolo si legge lo stesso. Il link «Su YouTube», accanto al pulsante, apre invece il video sul sito di YouTube, dove valgono le sue regole.</p>
     </div>
 
     <div class="section">
@@ -328,7 +339,7 @@ $year     = date('Y');
     <div class="section">
         <h2><span class="icon">📅</span> Modifiche alla Privacy Policy</h2>
         <p>Il Titolare si riserva il diritto di apportare modifiche alla presente informativa, dandone comunicazione agli utenti su questa pagina. Si raccomanda di consultarla periodicamente.</p>
-        <p><em>Data di ultima revisione: 16 dicembre 2026 (versione 2026-12). Il 16 dicembre sono state precisate le garanzie per i dati che arrivano negli Stati Uniti e aggiornata la parte sugli iscritti di prima di ottobre 2026. Il 16 ottobre erano stati aggiunti le impronte, le reazioni, la protezione dei moduli, i log del server, i fornitori e il luogo dei server, le copie di sicurezza e i video di YouTube; allora la parte sulla newsletter e il testo del consenso non cambiarono.</em></p>
+        <p><em>Data di ultima revisione: 30 dicembre 2026 (versione <?= e(NEWSLETTER_CONSENSO_VERSIONE) ?>). Il 30 dicembre è stata riscritta la parte sui video di YouTube, che adesso mostrano la loro copertina prima del clic; la parte sulla newsletter e il testo del consenso non sono cambiati. Il 16 dicembre erano state precisate le garanzie per i dati che arrivano negli Stati Uniti e aggiornata la parte sugli iscritti di prima di ottobre 2026. Il 16 ottobre erano stati aggiunti le impronte, le reazioni, la protezione dei moduli, i log del server, i fornitori e il luogo dei server, le copie di sicurezza e i video di YouTube; allora la parte sulla newsletter e il testo del consenso non cambiarono.</em></p>
     </div>
 
 </main>

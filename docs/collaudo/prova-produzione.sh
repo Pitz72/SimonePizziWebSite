@@ -246,17 +246,29 @@ echo
 echo "Tutta la sitemap"
 prendi "$SITO/sitemap.xml" -o "$SITEMAP"
 indirizzi="$(grep -o '<loc>[^<]*</loc>' "$SITEMAP" | sed 's/<[^>]*>//g' | sed 's|https\?://[^/]*||' | sort -u)"
-quanti=0; rotti=0; con_iframe=0
+quanti=0; rotti=0; con_iframe=0; con_google=0; video=0; COPERTINE=""
 while IFS= read -r p; do
   [ -z "$p" ] && continue
   quanti=$((quanti + 1))
   stato="$(prendi -o "$CORPO" -w '%{http_code}' "$SITO$p")"
   # Un iframe in pagina è una richiesta a terzi prima di ogni scelta del lettore (M12).
   if grep -q '<iframe' "$CORPO"; then con_iframe=$((con_iframe + 1)); printf '  NO  %-58s carica un iframe\n' "$p"; fi
+  # E lo sarebbe anche la copertina di un video presa da Google: le teniamo noi (lib/video.php).
+  if grep -q 'ytimg' "$CORPO"; then con_google=$((con_google + 1)); printf '  NO  %-58s chiede un immagine a Google\n' "$p"; fi
+  video=$((video + $(grep -o 'data-video="' "$CORPO" | wc -l)))
+  COPERTINE="$COPERTINE $(grep -o 'src="/uploads/video/[^"]*"' "$CORPO" | sed 's/src="//;s/"$//' | tr '\n' ' ')"
   if [ "$stato" != "200" ]; then rotti=$((rotti + 1)); printf '  NO  %-58s %s\n' "$p" "$stato"; fi
 done <<< "$indirizzi"
 if [ "$con_iframe" -eq 0 ]; then ok "nessuna pagina carica un iframe prima del clic del lettore"
 else no "video" "$con_iframe pagine caricano un iframe da sole"; fi
+if [ "$con_google" -eq 0 ]; then ok "nessuna pagina chiede immagini a Google"
+else no "copertine dei video" "$con_google pagine le chiedono a Google"; fi
+morte=0
+for c in $(tr ' ' '\n' <<< "$COPERTINE" | sort -u); do
+  [ "$(prendi -o /dev/null -w '%{http_code} %{content_type}' "$SITO$c" | cut -c1-9)" = "200 image" ] || { morte=$((morte + 1)); printf '  NO  %s\n' "$c"; }
+done
+if [ "$(wc -w <<< "$COPERTINE")" -eq "$video" ] && [ "$morte" -eq 0 ]; then ok "tutti e $video i video hanno la loro copertina, da questo sito"
+else no "copertine dei video" "$video video, $(wc -w <<< "$COPERTINE") copertine, $morte che non rispondono"; fi
 
 if [ "$rotti" -eq 0 ]; then
   ok "tutti e $quanti gli indirizzi della sitemap rispondono 200"

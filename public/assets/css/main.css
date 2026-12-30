@@ -230,26 +230,50 @@
 .corpo figure{margin:2.1em 0}
 .corpo figure img{margin:0}
 .corpo figcaption{margin-top:9px;color:var(--spento);font-size:13.5px}
-.corpo figure.video{position:relative;aspect-ratio:16/9}
-.corpo figure.video iframe{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--filo)}
-/* Il riquadro al posto del video finché il lettore non lo avvia (lib/video.php,
-   revisione del 16 ottobre, M12): occupa lo stesso spazio, così la pagina non
-   salta quando arriva l'iframe. */
-.corpo .video-attesa{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
-  gap:10px;padding:clamp(16px,4vw,40px);border:1px solid var(--filo);background:var(--pannello)}
-.corpo .video-attesa p{margin:0}
-.corpo .video-titolo{color:var(--bianco);font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,2.4vw,26px);line-height:1.2}
-.corpo .video-nota{color:var(--spento);font-size:14px;line-height:1.5;max-width:52ch}
-.corpo .video-comandi{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:6px}
-.corpo .video-fuori{font-size:14px}
-/* Sul telefono titolo, nota e pulsanti non stanno in un 16:9 largo 340 px: il
-   riquadro torna nel flusso e allunga la figura quanto serve. Quando arriva
-   l'iframe il riquadro se ne va, e la figura torna 16:9 da sola. */
-@media (max-width:600px){
-  .corpo figure.video:has(> .video-attesa){aspect-ratio:auto}
-  .corpo figure.video > .video-attesa{position:relative;min-height:calc((100vw - 36px) * 9 / 16)}
-}
 .corpo iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--filo);margin:1.8em 0}
+
+/* Un video finché il lettore non lo avvia (lib/video.php): la copertina intera
+   e, sotto, una barra con il pulsante, il titolo e il link. Al clic l'iframe
+   prende il posto della copertina nello stesso quadro 16:9, e la barra resta
+   alta uguale anche senza il pulsante: la pagina non salta. */
+.corpo .video-attesa{position:relative}
+.corpo .video-quadro{position:relative;aspect-ratio:16/9;background:var(--pece);
+  border:1px solid var(--filo);border-bottom:0}
+.corpo .video-quadro>*{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border:0}
+.corpo .video-copertina{object-fit:cover}
+/* Senza copertina (YouTube non ha risposto, o non c'è): il segno dell'avvio, spento. */
+.corpo .video-quadro:empty::before{content:"";position:absolute;inset:0;margin:auto;width:52px;height:62px;
+  background:var(--filo);clip-path:polygon(0 0,100% 50%,0 100%)}
+.corpo .video-barra{display:flex;align-items:stretch;border:1px solid var(--filo);background:var(--pannello)}
+.corpo .video-pulsante{order:-1;flex:none;display:inline-flex;align-items:center;gap:11px;
+  min-height:50px;padding:0 18px;border:0;border-right:1px solid var(--filo);background:transparent;color:var(--verde);cursor:pointer;
+  font:700 13px/1 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;
+  transition:background .16s,color .16s}
+.corpo .video-pulsante::before{content:"";width:12px;height:15px;background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%)}
+/* La copertina è un pezzo del pulsante: cliccarla lo preme. */
+.corpo .video-pulsante::after{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;
+  transition:box-shadow .16s}
+.corpo .video-pulsante:hover{background:var(--verde);color:var(--nero)}
+.corpo .video-pulsante:hover::after,
+.corpo .video-pulsante:focus-visible::after{box-shadow:inset 0 0 0 2px var(--verde)}
+.corpo .video-pulsante:focus-visible{outline-offset:-4px}
+.corpo .video-pulsante:disabled{background:transparent;color:var(--spento);cursor:default}
+.corpo .video-titolo{flex:1;min-width:0;align-self:center;padding:10px 16px;color:var(--testo);
+  font-size:15px;line-height:1.35}
+.corpo .video-fuori{flex:none;display:inline-flex;align-items:center;min-height:50px;margin-left:auto;
+  padding:0 16px;color:var(--spento);box-shadow:none;font-size:14px;transition:color .16s}
+.corpo .video-fuori:hover{color:var(--verde);box-shadow:none}
+.corpo .video-nota{margin:9px 0 0;color:var(--spento);font-size:13.5px;line-height:1.5}
+.corpo .video-nota a{color:inherit;box-shadow:none;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.corpo .video-nota a:hover{color:var(--verde);box-shadow:none}
+/* Sul telefono il titolo ha una riga sua, e i due comandi stanno sotto. */
+@media (max-width:600px){
+  .corpo .video-barra{flex-wrap:wrap}
+  .corpo .video-titolo{flex:1 0 100%;border-bottom:1px solid var(--filo)}
+  .corpo .video-pulsante{order:0;gap:9px;padding:0 14px;letter-spacing:.06em}
+  .corpo .video-fuori{padding:0 12px;font-size:13.5px}
+}
 
 /* ── Reazioni e condivisione ────────────────────────────────────────────── */
 .reazioni{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--verde);

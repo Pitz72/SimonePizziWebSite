@@ -1,6 +1,6 @@
 # Registro delle attività di trattamento — simonepizzi.runtimeradio.it
 
-**Art. 30 Reg. UE 2016/679.** Ultimo aggiornamento: **16 dicembre 2026** (garanzie per gli Stati Uniti); il 16 ottobre, con la revisione
+**Art. 30 Reg. UE 2016/679.** Ultimo aggiornamento: **30 dicembre 2026** (video di YouTube); il 16 dicembre, garanzie per gli Stati Uniti; il 16 ottobre, con la revisione
 generale del sito (`AUDIT-2026-10-16.md`).
 
 > **Questo repository è pubblico.** Il registro qui contiene solo quello che il sito fa dei
@@ -105,6 +105,17 @@ codice cambia il modo in cui tratta un dato, si aggiorna questa pagina e poi l'i
 | **Dati** | Tutto il database (quindi anche iscritti e messaggi) e le immagini |
 | **Conservazione** | Le ultime quattordici copie del database in `~/backup-db` sul server, fuori dal docroot; l'archivio delle immagini aggiornato a ogni copia; una copia sul computer del titolare (`F:\Backup\SimonePizziWebSite\backup-sito`, `scripts/server-tools/scarica_backup.py`) |
 | **Misure** | La copia sul computer del titolare va trattata come il server: non si condivide. Un dato cancellato sparisce dalle copie man mano che vengono sostituite |
+
+## 9. Video di YouTube avviati dal lettore
+
+| | |
+|---|---|
+| **Finalità** | Mostrare dentro l'articolo un video che sta su YouTube |
+| **Dati** | Li raccoglie YouTube dal browser del lettore, dopo il clic: IP, dati tecnici, l'origine del sito (mai l'indirizzo della pagina: `Referrer-Policy: strict-origin-when-cross-origin`), il video guardato; durante la riproduzione può scrivere cookie e dati nel browser |
+| **Base giuridica** | Consenso, art. 6.1.a, e art. 122 D.Lgs. 196/2003 per i cookie: è il clic su «Avvia il video» o sulla copertina, con sotto la riga che nomina Google e rimanda a `/privacy#video` |
+| **Conservazione** | Il sito non conserva niente: né il clic, né una preferenza. Ricaricando la pagina torna la copertina |
+| **Destinatari** | Google Ireland Limited, titolare autonomo per lo Spazio economico europeo e la Svizzera ([policies.google.com/privacy](https://policies.google.com/privacy?hl=it) e termini di YouTube, letti il 30/12/2026) |
+| **Misure** | Prima del clic nessuna richiesta a Google dal browser. Copertina e titolo li chiede il server, con il solo id del video, e li tiene in `uploads/video/` e in `simonepizzi-dati/video/` (`lib/video.php`): non sono dati personali del lettore |
 
 ---
 

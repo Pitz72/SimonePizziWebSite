@@ -73,7 +73,7 @@ $year     = date('Y');
     </div>
     <div class="section">
         <h2><span>🚫</span> Cookie di Terze Parti</h2>
-        <p>Leggendo il sito il tuo browser non si collega a nessun dominio di terzi: caratteri, script e immagini stanno tutti sul sito. L’unica eccezione la scegli tu: negli articoli con un video di YouTube, il video si carica solo se premi «Avvia il video», e da quel momento YouTube (Google) può impostare i suoi cookie, come spiegato nella <a href="<?= $baseUrl ?>/privacy">Privacy Policy</a>. Sono assenti:</p>
+        <p>Leggendo il sito il tuo browser non si collega a nessun dominio di terzi: caratteri, script e immagini stanno tutti sul sito, comprese le copertine dei video. L’unica eccezione la scegli tu: negli articoli con un video di YouTube, il video si carica solo se premi «Avvia il video» o clicchi la sua copertina, e da quel momento YouTube (Google) può impostare i suoi cookie, come spiegato nella <a href="<?= $baseUrl ?>/privacy#video">Privacy Policy</a>. Sono assenti:</p>
         <ul>
             <li>Google Analytics / Google Tag Manager <span class="no">Assente</span></li>
             <li>Facebook Pixel / Meta <span class="no">Assente</span></li>
