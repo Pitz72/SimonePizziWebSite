@@ -95,6 +95,21 @@ cambiano. Scrive `updated_at` con l'ora di Roma (lo script non passa da `lib/avv
 Usato il 01/11/2026 per l'articolo programmato 117, diventato «Il Viaggiatore 1.41: la versione definitiva, in
 italiano e in inglese» (prima «Il Viaggiatore 1.39: una carta di prima della secca»).
 
+## Uno script che tocca il testo di un articolo
+
+Dal 30/12/2026 il pannello conserva le versioni degli articoli e le rimette con un pulsante. Un one-shot che cambia
+titolo, testo, riassunto, copertina, pulsanti, tag o campi per Google deve fare lo stesso, con la sua connessione:
+
+```php
+require_once __DIR__ . '/../lib/versioni.php';
+$comEra = versione_stato($id, $pdo);              // prima di scrivere
+// … UPDATE articles, tag …
+versione_conserva($id, $comEra, 'script', $pdo);  // dopo, nella stessa transazione
+```
+
+Se non è cambiato niente non conserva niente. `riscrivi_articolo.template.php` lo fa già. Nel pannello quella versione si
+chiama «prima della correzione automatica di…».
+
 ## File sul server che il repo non ha
 
 `residui.py elenco` confronta il docroot con `public/` per MD5 e stampa i file

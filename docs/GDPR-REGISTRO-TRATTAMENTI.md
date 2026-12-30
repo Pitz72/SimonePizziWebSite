@@ -105,6 +105,7 @@ codice cambia il modo in cui tratta un dato, si aggiorna questa pagina e poi l'i
 | **Dati** | Tutto il database (quindi anche iscritti e messaggi) e le immagini |
 | **Conservazione** | Le ultime quattordici copie del database in `~/backup-db` sul server, fuori dal docroot; l'archivio delle immagini aggiornato a ogni copia; una copia sul computer del titolare (`F:\Backup\SimonePizziWebSite\backup-sito`, `scripts/server-tools/scarica_backup.py`) |
 | **Misure** | La copia sul computer del titolare va trattata come il server: non si condivide. Un dato cancellato sparisce dalle copie man mano che vengono sostituite |
+| **Versioni degli articoli** | Dal 30 dicembre 2026 il pannello conserva le versioni precedenti di ogni articolo, visibili solo al titolare. Se da un articolo si toglie il dato di una persona, si cancellano anche quelle: «Versioni», poi «Cancella le versioni precedenti» |
 
 ## 9. Video di YouTube avviati dal lettore
 

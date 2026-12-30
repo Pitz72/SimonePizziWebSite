@@ -17,6 +17,7 @@ require_once __DIR__ . '/../lib/avvio.php';
 require_once __DIR__ . '/../lib/auth.php';
 require_once __DIR__ . '/../lib/db_maintenance.php';
 require_once __DIR__ . '/../lib/pannello.php';
+require_once __DIR__ . '/../lib/versioni.php';
 require_once __DIR__ . '/_layout.php';
 
 header('X-Robots-Tag: noindex, nofollow');

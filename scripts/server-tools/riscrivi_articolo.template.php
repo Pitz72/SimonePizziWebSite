@@ -20,7 +20,8 @@
  * Si ferma se l'articolo è già uscito (lì un cambio di slug va pensato), se lo
  * slug nuovo è di un altro articolo, se la categoria non esiste o se manca
  * un'immagine sul server. Stampa per intero i valori di prima di ogni campo
- * che cambia: il backup torna nella risposta, non resta sul server.
+ * che cambia, e la versione di prima resta fra le versioni dell'articolo: dal
+ * pannello si rimette con un pulsante (lib/versioni.php, 30 dicembre 2026).
  */
 
 declare(strict_types=1);
@@ -155,6 +156,10 @@ echo "\n";
 if (!$cambiano && !$D['immagini'] && $D['tag'] === null) exit("Niente da cambiare.\nESITO: OK\n");
 
 /* ── La scrittura ────────────────────────────────────────────────────────── */
+$versioni = __DIR__ . '/../lib/versioni.php';
+if (is_file($versioni)) require_once $versioni;
+$comEra = function_exists('versione_stato') ? versione_stato($id, $pdo) : null;
+
 $pdo->beginTransaction();
 try {
     // Le immagini nuove, come le registra admin/carica.php.
@@ -212,6 +217,10 @@ try {
     } else {
         echo "  tag: restano quelli che ha\n";
     }
+
+    echo function_exists('versione_conserva') && versione_conserva($id, $comEra, 'script', $pdo)
+        ? "  la versione di prima resta nel pannello, fra le versioni\n"
+        : "  nota — nessuna versione conservata\n";
 
     if ($APPLICA) {
         $pdo->commit();

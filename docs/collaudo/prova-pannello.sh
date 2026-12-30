@@ -162,6 +162,46 @@ if grep -qi 'Cache-Control:.*no-store' <<< "$intestazioni"; then
   ok "l'anteprima non è memorizzabile in cache"
 else no "cache dell'anteprima" "manca «no-store» fra le intestazioni"; fi
 
+echo
+echo "Le versioni (30 dicembre 2026)"
+# Il giro di chi sbaglia: si salva sopra un testo buono, si guarda che cosa è
+# cambiato, si rimette. Le regole di che cosa si conserva sono in prova-versioni.php.
+salva() {  # salva <titolo> <testo> <tag>: gli altri campi restano quelli
+  local g; g="$(gettone "/admin/articolo.php?id=$ID")"
+  curl -s -b "$BISCOTTI" -o /dev/null -w '%{redirect_url}' \
+    -d "gettone=$g" -d "id=$ID" -d "slug=prova-automatica-del-collaudo" -d "category=web" -d "status=published" \
+    --data-urlencode "title=$1" --data-urlencode "content=$2" --data-urlencode "tags=$3" "$BASE/admin/articolo.php"
+}
+quante() { curl -s -b "$BISCOTTI" "$BASE/admin/articolo.php?id=$ID" | grep -o 'Versioni ([0-9]*)' | head -1; }
+salva "Titolo buono" "<p>Il paragrafo che resta.</p><p>Il paragrafo buono.</p>" "prova, collaudo" > /dev/null
+N1="$(quante)"
+salva "Titolo buono" "<p>Il paragrafo che resta.</p>
+<p>Il paragrafo buono.</p>" "prova, collaudo" > /dev/null
+if [ "$(quante)" = "$N1" ]; then ok "salvare senza cambiare niente non lascia versioni"
+else no "versioni" "da $N1 a $(quante)"; fi
+DETTO="$(salva "Titolo sbagliato" "<p>Il paragrafo che resta.</p>" "prova")"
+if [ "$(quante)" != "$N1" ] && grep -q 'fra%20le%20versioni' <<< "$DETTO"; then ok "salvarci sopra conserva com'era prima, e lo dice"
+else no "versioni" "sono ancora $(quante)"; fi
+stato="$(curl -s -b "$BISCOTTI" -o "$CORPO" -w '%{http_code}' "$BASE/admin/versioni.php?articolo=$ID")"
+if [ "$stato" = "200" ] && grep -q 'Prima del salvataggio di oggi alle' "$CORPO" && grep -q 'Il paragrafo buono' "$CORPO" \
+   && grep -q 'Adesso manca' "$CORPO" && ! grep -qiE 'Fatal error|Warning' "$CORPO"; then ok "la pagina delle versioni dice che cosa manca"
+else no "pagina delle versioni" "stato $stato, o il confronto non c'è"; fi
+VERSIONE="$(grep -o 'name="versione" value="[0-9]*"' "$CORPO" | head -1 | grep -o '[0-9]*')"
+stato="$(curl -s -b "$BISCOTTI" -o /dev/null -w '%{http_code}' -d "articolo=$ID&versione=$VERSIONE" "$BASE/admin/versioni.php")"
+if [ "$stato" = "419" ]; then ok "rimetterne una senza gettone è rifiutato"; else no "gettone delle versioni" "stato $stato"; fi
+stato="$(curl -s -o /dev/null -w '%{http_code}' "$BASE/admin/versioni.php?articolo=$ID")"
+if [ "$stato" = "302" ]; then ok "senza sessione le versioni non si leggono"; else no "versioni senza sessione" "stato $stato"; fi
+apri 200 "/admin/versioni.php?articolo=$ID&leggi=$VERSIONE" "una versione si legge intera"
+G="$(gettone "/admin/versioni.php?articolo=$ID")"
+curl -s -b "$BISCOTTI" -o /dev/null -d "gettone=$G&articolo=$ID&versione=$VERSIONE" "$BASE/admin/versioni.php"
+curl -s -o "$CORPO" "$BASE/web/prova-automatica-del-collaudo"
+if grep -q 'Titolo buono' "$CORPO" && grep -q 'Il paragrafo buono' "$CORPO" && grep -q '/tag/collaudo' "$CORPO"; then
+  ok "rimessa: sul sito tornano titolo, testo e tag"
+else no "ripristino" "il sito non mostra la versione rimessa"; fi
+curl -s -b "$BISCOTTI" -o "$CORPO" "$BASE/admin/versioni.php?articolo=$ID"
+if grep -q 'Prima del ripristino di oggi alle' "$CORPO"; then ok "e si può tornare indietro anche da lì"
+else no "versione prima del ripristino" "non c'è"; fi
+
 G="$(gettone /admin/articoli.php)"
 LUOGO="$(curl -s -b "$BISCOTTI" -o /dev/null -w '%{redirect_url}' \
         -d "gettone=$G&azione=duplica&id=$ID" "$BASE/admin/articoli.php")"

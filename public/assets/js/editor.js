@@ -379,9 +379,12 @@
     });
   }
 
+  /* Il titolo si mette solo a un video che non ce l'ha: fino al 30 dicembre 2026
+     ogni salvataggio riscriveva «Video YouTube» sopra quello vero, e nove
+     articoli avevano perso il nome del loro video. */
   function setYoutubeAttrs(iframe, id) {
     iframe.setAttribute('src', YT_EMBED + id);
-    iframe.setAttribute('title', 'Video YouTube');
+    if (!iframe.getAttribute('title')) iframe.setAttribute('title', 'Video YouTube');
     iframe.setAttribute('loading', 'lazy');
     iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
     iframe.setAttribute('allowfullscreen', '');

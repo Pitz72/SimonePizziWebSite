@@ -406,6 +406,32 @@ function assicura_slug_storici(PDO $db): bool {
     }
 }
 
+/* ═══════════════════ Le versioni degli articoli ═════════════════════════════
+   Dal 30 dicembre 2026 ogni salvataggio mette da parte la versione che
+   sostituisce (lib/versioni.php). I campi stanno insieme, in JSON: aggiungerne
+   uno agli articoli non chiederà di toccare questa tabella. */
+function assicura_versioni(PDO $db): bool {
+    static $ok = null;
+    if ($ok !== null) return $ok;
+    try {
+        $mysql = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+        $db->exec('CREATE TABLE IF NOT EXISTS versioni_articoli (
+            id ' . ($mysql ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT') . ',
+            article_id INT NOT NULL,
+            salvata_il DATETIME NULL,
+            sostituita_il DATETIME NOT NULL,
+            motivo VARCHAR(20) NOT NULL,
+            dati LONGTEXT NOT NULL' . ($mysql ? ',
+            KEY ix_versioni_articolo (article_id, id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : ')'));
+        segna_migrazione($db, '2026-12-30_versioni_articoli', 'Le versioni precedenti degli articoli, da rimettere dal pannello');
+        return $ok = true;
+    } catch (PDOException $e) {
+        error_log('db_maintenance [versioni_articoli]: ' . $e->getMessage());
+        return $ok = false;
+    }
+}
+
 
 function assicura_schema(PDO $db): void {
     assicura_colonne_seo($db);
@@ -413,4 +439,5 @@ function assicura_schema(PDO $db): void {
     assicura_newsletter($db);
     assicura_impronte_anonime($db);
     assicura_slug_storici($db);
+    assicura_versioni($db);
 }

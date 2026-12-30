@@ -17,8 +17,9 @@ Benvenuto nel repository della documentazione. In linea con la filosofia di semp
   `api/config.php` prima del caricamento, e come si prova (`docs/collaudo/prova-messaggi.sh`).
 
 ## 📌 Backlog e pianificazione
-Il documento vivo su cosa è fatto e cosa manca è la **roadmap**:
-- **[Roadmap evolutiva](25-04-2026-roadmap.md)** — feature completate, backlog per priorità, minori aperti.
+Il documento vivo su che cosa manca è la **roadmap**:
+- **[Roadmap](25-04-2026-roadmap.md)** — difetti noti, da sviluppare, da valutare, chiuse per scelta. Riscritta e
+  verificata voce per voce il 30/12/2026.
 
 > Nota storica: `archive/MASTER_PLAN.md` è stato il documento di riferimento fino
 > alla v1.11.1 ed è oggi **chiuso e archiviato**. Racconta com'è nato il progetto,
@@ -33,4 +34,4 @@ Il documento vivo su cosa è fatto e cosa manca è la **roadmap**:
 - **[Archive (archive/)](archive/)**: Documenti di analisi passate, vecchie roadmap e studi tecnici archiviati.
 
 ---
-*Ultimo aggiornamento: 16 ottobre 2026 — v1.30.0 ([changelog](changelogs/v1.30.0.md))*
+*Ultimo aggiornamento: 30 dicembre 2026 — v1.39.0 ([changelog](changelogs/v1.39.0.md))*

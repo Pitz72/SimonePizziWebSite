@@ -53,6 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $quando = date('Y-m-d H:i:s');
     }
 
+    // Com'è adesso, prima di scriverci sopra: se cambia qualcosa finisce fra le versioni.
+    $prima = $id ? versione_stato($id) : null;
+
     $nuovoId = salva_articolo([
         'title'              => $titolo,
         'slug'               => trim((string)($_POST['slug'] ?? '')),
@@ -77,8 +80,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        con la data più recente, a caso. */
     fissa_in_categoria($nuovoId, !empty($_POST['is_category_pinned']));
 
-    torna('/admin/articolo.php?id=' . $nuovoId,
-          $id ? 'Salvato.' : 'Articolo creato: adesso è una bozza finché non lo pubblichi.');
+    $conservata = versione_conserva($nuovoId, $prima);
+
+    torna('/admin/articolo.php?id=' . $nuovoId, match (true) {
+        !$id        => 'Articolo creato: adesso è una bozza finché non lo pubblichi.',
+        $conservata => 'Salvato. Com’era prima resta fra le versioni.',
+        default     => 'Salvato.',
+    });
 }
 
 /* ── La scheda ───────────────────────────────────────────────────────────── */
@@ -113,7 +121,8 @@ titolo_pannello(
     $nuovo ? 'Nuovo articolo' : 'Modifica articolo',
     $nuovo ? 'Nasce come bozza: si pubblica quando è pronto.'
            : 'Creato il ' . data_lunga($a['created_at']) . ($visite ? ' · ' . number_format($visite, 0, ',', '.') . ' letture' : ''),
-    $id ? link_al_sito($a, 'btn btn-muto') : ''
+    $id ? link_al_sito($a, 'btn btn-muto')
+        . '<a class="btn btn-muto" href="/admin/versioni.php?articolo=' . $id . '">Versioni (' . conta_versioni($id) . ')</a>' : ''
 );
 avviso_pannello();
 ?>

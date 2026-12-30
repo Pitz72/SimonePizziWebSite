@@ -209,8 +209,9 @@ function elimina_articolo(int $id): void {
     db()->prepare("DELETE FROM article_tags WHERE article_id = ?")->execute([$id]);
     /* Le reazioni, le letture e i clic di un articolo che non c'è più non
        servono a niente: restavano orfani (revisione del 16 ottobre, L4). Anche
-       i suoi indirizzi vecchi, che porterebbero a un 404 dopo un rimando. */
-    foreach (['article_reactions', 'article_views', 'cta_clicks', 'slug_storici'] as $tabella) {
+       i suoi indirizzi vecchi, che porterebbero a un 404 dopo un rimando, e le
+       sue versioni: la domanda prima di eliminare dice «non si torna indietro». */
+    foreach (['article_reactions', 'article_views', 'cta_clicks', 'slug_storici', 'versioni_articoli'] as $tabella) {
         try {
             db()->prepare("DELETE FROM $tabella WHERE article_id = ?")->execute([$id]);
         } catch (PDOException $e) { /* tabella assente in questo database */ }
