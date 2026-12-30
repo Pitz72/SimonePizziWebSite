@@ -16,7 +16,8 @@ SITO="${1:-https://simonepizzi.runtimeradio.it}"
 AGENTE="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36"
 CORPO="$(mktemp)"
 SITEMAP="$(mktemp)"
-trap 'rm -f "$CORPO" "$SITEMAP"' EXIT
+PAGINE="$(mktemp -d)"
+trap 'rm -rf "$CORPO" "$SITEMAP" "$PAGINE"' EXIT
 
 passate=0
 fallite=0
@@ -24,6 +25,20 @@ ok() { passate=$((passate + 1)); printf '  ok  %s\n' "$1"; }
 no() { fallite=$((fallite + 1)); printf '  NO  %s — %s\n' "$1" "$2"; }
 
 prendi() { curl -sS -m 25 -A "$AGENTE" "$@"; }
+
+# prendi_tutte <nome>: legge gli indirizzi da stdin, uno per riga, e li scarica
+# quattro per volta in $PAGINE/<nome>-1, <nome>-2, …; stato e tipo di ognuno
+# finiscono in $PAGINE/<nome>.stati. Una dopo l'altra, le pagine della sitemap
+# erano qualche minuto. I nomi sono relativi perché il curl di Windows, dentro
+# un file di configurazione, i percorsi di Git Bash non li capisce.
+prendi_tutte() {
+  local nome="$1" n=0 u
+  while IFS= read -r u; do
+    [ -z "$u" ] && continue
+    n=$((n + 1)); printf 'url = "%s"\noutput = "%s-%s"\n' "$SITO$u" "$nome" "$n"
+  done > "$PAGINE/$nome.elenco"
+  ( cd "$PAGINE" && prendi -Z --parallel-max 4 -w '%{filename_effective} %{http_code} %{content_type}\n' -K "$nome.elenco" > "$nome.stati" )
+}
 
 # controlla <atteso> <percorso> [testo-che-deve-esserci] [tipo]
 #   tipo "file" per css/js/immagini, che un <title> non ce l'hanno
@@ -247,26 +262,26 @@ echo "Tutta la sitemap"
 prendi "$SITO/sitemap.xml" -o "$SITEMAP"
 indirizzi="$(grep -o '<loc>[^<]*</loc>' "$SITEMAP" | sed 's/<[^>]*>//g' | sed 's|https\?://[^/]*||' | sort -u)"
 quanti=0; rotti=0; con_iframe=0; con_google=0; video=0; COPERTINE=""
+prendi_tutte pagina <<< "$indirizzi"
 while IFS= read -r p; do
   [ -z "$p" ] && continue
   quanti=$((quanti + 1))
-  stato="$(prendi -o "$CORPO" -w '%{http_code}' "$SITO$p")"
+  CORPO_P="$PAGINE/pagina-$quanti"; [ -f "$CORPO_P" ] || : > "$CORPO_P"
+  stato="$(awk -v f="pagina-$quanti" '$1 == f { print $2 }' "$PAGINE/pagina.stati")"
   # Un iframe in pagina è una richiesta a terzi prima di ogni scelta del lettore (M12).
-  if grep -q '<iframe' "$CORPO"; then con_iframe=$((con_iframe + 1)); printf '  NO  %-58s carica un iframe\n' "$p"; fi
+  if grep -q '<iframe' "$CORPO_P"; then con_iframe=$((con_iframe + 1)); printf '  NO  %-58s carica un iframe\n' "$p"; fi
   # E lo sarebbe anche la copertina di un video presa da Google: le teniamo noi (lib/video.php).
-  if grep -q 'ytimg' "$CORPO"; then con_google=$((con_google + 1)); printf '  NO  %-58s chiede un immagine a Google\n' "$p"; fi
-  video=$((video + $(grep -o 'data-video="' "$CORPO" | wc -l)))
-  COPERTINE="$COPERTINE $(grep -o 'src="/uploads/video/[^"]*"' "$CORPO" | sed 's/src="//;s/"$//' | tr '\n' ' ')"
+  if grep -q 'ytimg' "$CORPO_P"; then con_google=$((con_google + 1)); printf '  NO  %-58s chiede un immagine a Google\n' "$p"; fi
+  video=$((video + $(grep -o 'data-video="' "$CORPO_P" | wc -l)))
+  COPERTINE="$COPERTINE $(grep -o 'src="/uploads/video/[^"]*"' "$CORPO_P" | sed 's/src="//;s/"$//' | tr '\n' ' ')"
   if [ "$stato" != "200" ]; then rotti=$((rotti + 1)); printf '  NO  %-58s %s\n' "$p" "$stato"; fi
 done <<< "$indirizzi"
 if [ "$con_iframe" -eq 0 ]; then ok "nessuna pagina carica un iframe prima del clic del lettore"
 else no "video" "$con_iframe pagine caricano un iframe da sole"; fi
 if [ "$con_google" -eq 0 ]; then ok "nessuna pagina chiede immagini a Google"
 else no "copertine dei video" "$con_google pagine le chiedono a Google"; fi
-morte=0
-for c in $(tr ' ' '\n' <<< "$COPERTINE" | sort -u); do
-  [ "$(prendi -o /dev/null -w '%{http_code} %{content_type}' "$SITO$c" | cut -c1-9)" = "200 image" ] || { morte=$((morte + 1)); printf '  NO  %s\n' "$c"; }
-done
+tr ' ' '\n' <<< "$COPERTINE" | grep . | sort -u | prendi_tutte copertina
+morte="$(grep -cv ' 200 image/' "$PAGINE/copertina.stati")"
 if [ "$(wc -w <<< "$COPERTINE")" -eq "$video" ] && [ "$morte" -eq 0 ]; then ok "tutti e $video i video hanno la loro copertina, da questo sito"
 else no "copertine dei video" "$video video, $(wc -w <<< "$COPERTINE") copertine, $morte che non rispondono"; fi
 
